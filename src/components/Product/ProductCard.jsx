@@ -40,7 +40,7 @@ function ProductCard({ data }) {
                 />
 
 
-                <img src={data.images[0]} alt="" className='w-full h-[200px] object-cover transition duration-300 group-hover:scale-105' />
+                <img src={data.thumbnail} alt="" className='w-full h-[200px] object-cover transition duration-300 group-hover:scale-105' />
 
                 {/* <button
                     onClick={(e) => {
@@ -103,7 +103,7 @@ function ProductCard({ data }) {
                     {data.category}
                 </p>
                 <h3 className='text-sm font-medium'>
-                    {data.name}
+                    {data.title}
 
                 </h3>
                 <p className='text-gray-800'>

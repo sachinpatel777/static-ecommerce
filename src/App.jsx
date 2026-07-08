@@ -12,6 +12,11 @@ import Wish from './pages/Wish'
 import Order from './components/Home/Order'
 import { OrderProvider } from './context/OrderContext'
 import Orders from './pages/Orders'
+import { ProductPractice } from './practice/ProductPractice'
+import { PostPractice } from './practice/PostPractice'
+import { PutProduct } from './practice/PutProduct'
+import { PatchPractice } from './practice/PatchPractice'
+import { DeletePractice } from './practice/DeletePractice'
 function App() {
 
   return (
@@ -19,18 +24,23 @@ function App() {
       <CartProvider>
         <WishProvider>
           <OrderProvider>
-          <Toaster position="top-right" />
+            <Toaster position="top-right" />
 
-          <Navbar />
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/products" element={<Product />} />
-            <Route path='/products/:id' element={<ProductDetails />} />
-            <Route path="/cart" element={<Cart />} />
-            <Route path="/Wish" element={<Wish />} />
-            <Route path="/Order" element={<Order />} />
-            <Route path="/Orders" element={<Orders />} />
-          </Routes>
+            <Navbar />
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/products" element={<Product />} />
+              <Route path='/products/:id' element={<ProductDetails />} />
+              <Route path="/cart" element={<Cart />} />
+              <Route path="/Wish" element={<Wish />} />
+              <Route path="/Order" element={<Order />} />
+              <Route path="/Orders" element={<Orders />} />
+              <Route path="/ProductPractice" element={<ProductPractice />} />
+              <Route path="/postpractice" element={<PostPractice />} />
+              <Route path="/putproduct" element={<PutProduct />} />
+              <Route path="/patch" element={<PatchPractice />} />
+              <Route path="/delete" element={<DeletePractice />} />
+            </Routes>
           </OrderProvider>
         </WishProvider>
       </CartProvider>

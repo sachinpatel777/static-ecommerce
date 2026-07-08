@@ -8,6 +8,7 @@ import TopBar from '../components/Product/TopBar'
 import { products } from '../data/products'
 import ProductCard from '../components/Product/ProductCard'
 import SideBar from '../components/Product/SideBarSection'
+import { GetProduct } from '../api/ProductApi'
 function Product() {
 
     // const [input, setInput] = useState("")
@@ -32,6 +33,18 @@ function Product() {
     //     )
     // })
 
+    const [productsData, setProductData] = useState([]);
+
+    useEffect(() => {
+        setLoading(true);
+        const getData = async () => {
+            const data = await GetProduct();
+            setProductData(data);
+            setLoading(false);
+
+        };
+        getData();
+    }, [])
     const [price, setPrice] = useState(1000)
 
     const [category, setCategory] = useState("")
@@ -69,7 +82,7 @@ function Product() {
         setSearch("")
     }
 
-    const Productfilter = products.filter((item) => {
+    const Productfilter = productsData.filter((item) => {
         const query = search.toLowerCase()
         // const matchCategory = category === "" || item.category === category
 
@@ -91,7 +104,7 @@ function Product() {
         // const setprice = item.price <= price
 
         const matchsize = size === "" || item.sizes === size
-        return item.name.toLowerCase().includes(query) && finalcategory && pricerange && matchcolor && matchsize
+        return item.title.toLowerCase().includes(query) && finalcategory && pricerange && matchcolor && matchsize
     })
         .sort((a, b) => {
             if (sort === "low") {
