@@ -17,6 +17,11 @@ import { PostPractice } from './practice/PostPractice'
 import { PutProduct } from './practice/PutProduct'
 import { PatchPractice } from './practice/PatchPractice'
 import { DeletePractice } from './practice/DeletePractice'
+import { GetAxios } from './PracticeAxios/GetAxios'
+import { PostAxios } from './PracticeAxios/PostAxios'
+import { PutAxios } from './PracticeAxios/PutAxios'
+import { PatchAxios} from './PracticeAxios/PatchAxios'
+import {DeleteAxios} from "./PracticeAxios/DeleteAxios"
 function App() {
 
   return (
@@ -40,6 +45,11 @@ function App() {
               <Route path="/putproduct" element={<PutProduct />} />
               <Route path="/patch" element={<PatchPractice />} />
               <Route path="/delete" element={<DeletePractice />} />
+              <Route path="/getaxios" element={<GetAxios />} />
+              <Route path="/postaxios" element={<PostAxios />} />
+              <Route path="/putaxios" element={<PutAxios />} />
+              <Route path="/patchaxios" element={<PatchAxios />}/>
+              <Route  path="/deleteaxios" element={<DeleteAxios />}/>
             </Routes>
           </OrderProvider>
         </WishProvider>
