@@ -34,3 +34,5 @@ in navbar navlink
 👉 custom sort (name A-Z, Z-A)
 👉 multiple sort (price + rating)
 👉 backend sorting (MongoDB sort())
+
+npm install @reduxjs/toolkit react-redux
